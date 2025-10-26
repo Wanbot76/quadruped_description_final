@@ -1,0 +1,32 @@
+# quadruped_effort_controller.yaml
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    quadruped_effort_controller:
+      type: effort_controllers/JointGroupEffortController
+
+quadruped_effort_controller:
+  ros__parameters:
+    type: effort_controllers/JointGroupEffortController
+    joints:
+      - fl_shoulder_1_joint
+      - fl_femur_1_joint
+      - fl_tibia_1_joint
+      - fr_shoulder_1_joint
+      - fr_femur_1_joint
+      - fr_tibia_1_joint
+      - rl_shoulder_1_joint
+      - rl_femur_1_joint
+      - rl_tibia_1_joint
+      - rr_shoulder_1_joint
+      - rr_femur_1_joint
+      - rr_tibia_1_joint
+    command_interfaces:
+      - effort
+    state_interfaces:
+      - position
+      - velocity

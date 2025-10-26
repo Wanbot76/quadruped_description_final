@@ -1,0 +1,97 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="quadruped_world">
+    <!-- ⚙️ Physics: Tuned for WSL stability -->
+    <physics type="ode">
+      <!-- Increase max_step_size to reduce CPU load (critical for WSL) -->
+      <max_step_size>0.002</max_step_size>
+      <!-- Reduce update rate to match WSL's real-time capability -->
+      <real_time_update_rate>500</real_time_update_rate>
+      <real_time_factor>1.0</real_time_factor>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <!-- Reduce iterations to lower CPU usage -->
+          <iters>50</iters>
+          <sor>1.2</sor>
+        </solver>
+        <constraints>
+          <!-- Slightly increase CFM for more stable contacts -->
+          <cfm>0.0002</cfm>
+          <!-- Keep ERP moderate -->
+          <erp>0.2</erp>
+          <!-- Reduce correcting velocity to prevent "explosions" -->
+          <contact_max_correcting_vel>50.0</contact_max_correcting_vel>
+          <contact_surface_layer>0.001</contact_surface_layer>
+        </constraints>
+      </ode>
+    </physics>
+
+    <scene>
+      <ambient>0.4 0.4 0.4 1.0</ambient>
+      <background>0.7 0.7 0.7 1.0</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 -0.5 0</pose>
+      <diffuse>1 1 1 1</diffuse>
+      <specular>0.5 0.5 0.5 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.5 -1</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.5</mu>
+                <mu2>1.5</mu2>
+              </ode>
+            </friction>
+            <!-- 🔑 ADD contact stiffness/damping for stable foot-ground interaction -->
+            <contact>
+              <ode>
+                <!-- Increase stiffness to reduce foot sinking -->
+                <kp>1e6</kp>
+                <!-- Add damping to absorb impact -->
+                <kd>100</kd>
+                <!-- Max contact force (prevent spikes) -->
+                <max_vel>0.1</max_vel>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

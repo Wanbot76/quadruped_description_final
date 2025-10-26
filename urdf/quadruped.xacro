@@ -1,0 +1,544 @@
+<?xml version="1.0" ?>
+<robot name="quadruped" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:include filename="$(find quadruped_description_final)/urdf/materials.xacro" />
+  <xacro:include filename="$(find quadruped_description_final)/urdf/quadruped.trans" />
+  <xacro:include filename="$(find quadruped_description_final)/urdf/quadruped.gazebo" />
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.16089570423887156 0.003154518735405521 0.17539436190398447" rpy="0 0 0"/>
+      <mass value="0.5501095063261622"/>
+      <inertia ixx="0.001936" iyy="0.006149" izz="0.007143" ixy="-5e-06" iyz="-1e-06" ixz="-1e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="fr_shoulder_1">
+    <inertial>
+      <origin xyz="0.026083715040498855 -0.003866437868463836 0.00045387265194829496" rpy="0 0 0"/>
+      <mass value="0.14507125467351675"/>
+      <inertia ixx="4.4e-05" iyy="4.4e-05" izz="4.4e-05" ixy="3e-06" iyz="1e-06" ixz="-0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.058516 0.057478 -0.160869" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/fr_shoulder_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0.058516 0.057478 -0.160869" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/fr_shoulder_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="fr_femur_1">
+    <inertial>
+      <origin xyz="-0.016169259896063073 -0.0410634796938993 -0.010314342555449607" rpy="0 0 0"/>
+      <mass value="0.20903880022440693"/>
+      <inertia ixx="0.000204" iyy="0.000247" izz="0.000294" ixy="-0.0" iyz="-0.0" ixz="-9.7e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.027133 0.084778 -0.150669" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/fr_femur_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0.027133 0.084778 -0.150669" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/fr_femur_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="fr_tibia_1">
+    <inertial>
+      <origin xyz="0.022711073161989156 0.015005798507762236 -0.016929066549743507" rpy="0 0 0"/>
+      <mass value="0.042311619052293636"/>
+      <inertia ixx="2.2e-05" iyy="5.6e-05" izz="3.7e-05" ixy="0.0" iyz="-0.0" ixz="2.5e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.135422 0.133778 -0.08149" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/fr_tibia_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0.135422 0.133778 -0.08149" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/fr_tibia_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="fr_foot_1">
+    <inertial>
+      <origin xyz="0.0027240329750047726 0.0036996958082455983 0.0023362828110927627" rpy="0 0 0"/>
+      <mass value="0.012712882087464404"/>
+      <inertia ixx="1e-06" iyy="2e-06" izz="1e-06" ixy="-0.0" iyz="-0.0" ixz="-0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.04922 0.122478 -0.013101" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/fr_foot_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0.04922 0.122478 -0.013101" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/fr_foot_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="fl_shoulder_1">
+    <inertial>
+      <origin xyz="0.026083719742522528 0.0038665784464890635 0.0004538637982146321" rpy="0 0 0"/>
+      <mass value="0.1450713655372441"/>
+      <inertia ixx="4.4e-05" iyy="4.4e-05" izz="4.4e-05" ixy="-3e-06" iyz="-1e-06" ixz="-0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.058516 -0.062754 -0.160869" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/fl_shoulder_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0.058516 -0.062754 -0.160869" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/fl_shoulder_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="fl_femur_1">
+    <inertial>
+      <origin xyz="-0.01616926479552169 0.041063573528709124 -0.010314345185974794" rpy="0 0 0"/>
+      <mass value="0.20903874004420972"/>
+      <inertia ixx="0.000204" iyy="0.000247" izz="0.000294" ixy="0.0" iyz="0.0" ixz="-9.7e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.027133 -0.090054 -0.150669" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/fl_femur_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0.027133 -0.090054 -0.150669" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/fl_femur_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="fl_tibia_1">
+    <inertial>
+      <origin xyz="0.022711073161987796 -0.015005700647707648 -0.01692906654974878" rpy="0 0 0"/>
+      <mass value="0.04231161905229363"/>
+      <inertia ixx="2.2e-05" iyy="5.6e-05" izz="3.7e-05" ixy="-0.0" iyz="0.0" ixz="2.5e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.135422 -0.139054 -0.08149" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/fl_tibia_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0.135422 -0.139054 -0.08149" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/fl_tibia_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="fl_foot_1">
+    <inertial>
+      <origin xyz="0.002724032975008589 -0.0036995984679161903 0.0023362828110925146" rpy="0 0 0"/>
+      <mass value="0.012712882087464404"/>
+      <inertia ixx="1e-06" iyy="2e-06" izz="1e-06" ixy="-0.0" iyz="-0.0" ixz="-0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.04922 -0.127754 -0.013101" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/fl_foot_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0.04922 -0.127754 -0.013101" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/fl_foot_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="rr_shoulder_1">
+    <inertial>
+      <origin xyz="-0.02608494902916275 -0.003866436479949137 0.0004538689424611331" rpy="0 0 0"/>
+      <mass value="0.14507130492018855"/>
+      <inertia ixx="4.4e-05" iyy="4.3e-05" izz="4.4e-05" ixy="-3e-06" iyz="1e-06" ixz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.264716 0.057478 -0.160869" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/rr_shoulder_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0.264716 0.057478 -0.160869" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/rr_shoulder_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="rr_femur_1">
+    <inertial>
+      <origin xyz="-0.016169518533656613 -0.04106347969389544 -0.01031434255544389" rpy="0 0 0"/>
+      <mass value="0.20903880022440713"/>
+      <inertia ixx="0.000204" iyy="0.000247" izz="0.000294" ixy="-0.0" iyz="-0.0" ixz="-9.7e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.296099 0.084778 -0.150669" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/rr_femur_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0.296099 0.084778 -0.150669" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/rr_femur_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="rr_tibia_1">
+    <inertial>
+      <origin xyz="0.022710861182174136 0.015005798507766108 -0.01692906654973539" rpy="0 0 0"/>
+      <mass value="0.042311619052293664"/>
+      <inertia ixx="2.2e-05" iyy="5.6e-05" izz="3.7e-05" ixy="0.0" iyz="-0.0" ixz="2.5e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.404388 0.133778 -0.08149" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/rr_tibia_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0.404388 0.133778 -0.08149" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/rr_tibia_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="rr_foot_1">
+    <inertial>
+      <origin xyz="0.0027238474897599008 0.003699695808249609 0.0023362828110982566" rpy="0 0 0"/>
+      <mass value="0.012712882087464385"/>
+      <inertia ixx="1e-06" iyy="2e-06" izz="1e-06" ixy="-0.0" iyz="-0.0" ixz="-0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.318186 0.122478 -0.013101" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/rr_foot_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0.318186 0.122478 -0.013101" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/rr_foot_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="rl_shoulder_1">
+    <inertial>
+      <origin xyz="-0.026084953729913207 0.0038665770579680847 0.00045386315849066383" rpy="0 0 0"/>
+      <mass value="0.14507141578391633"/>
+      <inertia ixx="4.4e-05" iyy="4.3e-05" izz="4.4e-05" ixy="3e-06" iyz="-1e-06" ixz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.264716 -0.062754 -0.160869" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/rl_shoulder_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0.264716 -0.062754 -0.160869" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/rl_shoulder_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="rl_femur_1">
+    <inertial>
+      <origin xyz="-0.01616952343313588 0.041063573528713065 -0.010314345185969298" rpy="0 0 0"/>
+      <mass value="0.2090387400442102"/>
+      <inertia ixx="0.000204" iyy="0.000247" izz="0.000294" ixy="0.0" iyz="0.0" ixz="-9.7e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.296099 -0.090054 -0.150669" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/rl_femur_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0.296099 -0.090054 -0.150669" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/rl_femur_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="rl_tibia_1">
+    <inertial>
+      <origin xyz="0.022710861182171638 -0.015005700647703638 -0.016929066549740523" rpy="0 0 0"/>
+      <mass value="0.04231161905229366"/>
+      <inertia ixx="2.2e-05" iyy="5.6e-05" izz="3.7e-05" ixy="-0.0" iyz="0.0" ixz="2.5e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.404388 -0.139054 -0.08149" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/rl_tibia_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0.404388 -0.139054 -0.08149" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/rl_tibia_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="rl_foot_1">
+    <inertial>
+      <origin xyz="0.002723847489763287 -0.003699598467912249 0.002336282811098298" rpy="0 0 0"/>
+      <mass value="0.012712882087464385"/>
+      <inertia ixx="1e-06" iyy="2e-06" izz="1e-06" ixy="-0.0" iyz="-0.0" ixz="-0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.318186 -0.127754 -0.013101" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/rl_foot_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0.318186 -0.127754 -0.013101" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find quadruped_description_final)/meshes/rl_foot_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="fr_shoulder_1_joint" type="revolute">
+    <origin xyz="-0.058516 -0.057478 0.160869" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="fr_shoulder_1"/>
+    <axis xyz="1.0 -0.0 -0.0"/>
+    <limit effort="300" velocity="20" lower="-1.57" upper="1.57"/>
+    <dynamics damping="0.1" friction="0.1"/>
+    <command_interface name="effort"/>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>
+  </joint>
+
+  <joint name="fr_femur_1_joint" type="revolute">
+    <origin xyz="0.031383 -0.0273 -0.0102" rpy="0 0 0"/>
+    <parent link="fr_shoulder_1"/>
+    <child link="fr_femur_1"/>
+    <axis xyz="-0.0 -1.0 -0.0"/>
+    <limit effort="300" velocity="20" lower="-3.142" upper="3.142"/>
+    <dynamics damping="0.1" friction="0.1"/>
+    <command_interface name="effort"/>
+    <state_interface name="effort"/>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>
+  </joint>
+
+  <joint name="fr_tibia_1_joint" type="revolute">
+    <origin xyz="-0.108289 -0.049 -0.069179" rpy="0 0 0"/>
+    <parent link="fr_femur_1"/>
+    <child link="fr_tibia_1"/>
+    <axis xyz="-0.0 -1.0 -0.0"/>
+    <limit effort="300" velocity="20" lower="-3.142" upper="0.800"/>
+    <dynamics damping="0.1" friction="0.1"/>
+    <command_interface name="effort"/>
+    <state_interface name="effort"/>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>    
+  </joint>
+
+  <joint name="fr_foot_1_joint" type="fixed">
+    <origin xyz="0.086202 0.0113 -0.068389" rpy="0 0 0"/>
+    <parent link="fr_tibia_1"/>
+    <child link="fr_foot_1"/>
+  </joint>
+
+  <joint name="fl_shoulder_1_joint" type="revolute">
+    <origin xyz="-0.058516 0.062754 0.160869" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="fl_shoulder_1"/>
+    <axis xyz="1.0 -0.0 -0.0"/>
+    <limit effort="300" velocity="20" lower="-1.57" upper="1.57"/>
+    <dynamics damping="0.1" friction="0.1"/>
+    <command_interface name="effort"/>
+    <state_interface name="effort"/>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>    
+  </joint>
+
+  <joint name="fl_femur_1_joint" type="revolute">
+    <origin xyz="0.031383 0.0273 -0.0102" rpy="0 0 0"/>
+    <parent link="fl_shoulder_1"/>
+    <child link="fl_femur_1"/>
+    <axis xyz="-0.0 -1.0 0.0"/>
+    <limit effort="300" velocity="20" lower="-3.142" upper="3.142"/>
+    <dynamics damping="0.1" friction="0.1"/>
+    <command_interface name="effort"/>
+    <state_interface name="effort"/>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>    
+  </joint>
+
+  <joint name="fl_tibia_1_joint" type="revolute">
+    <origin xyz="-0.108289 0.049 -0.069179" rpy="0 0 0"/>
+    <parent link="fl_femur_1"/>
+    <child link="fl_tibia_1"/>
+    <axis xyz="-0.0 -1.0 0.0"/>
+    <limit effort="300" velocity="20" lower="-3.142" upper="0.800"/>
+    <dynamics damping="0.1" friction="0.1"/>
+    <command_interface name="effort"/>
+    <state_interface name="effort"/>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>    
+  </joint>
+
+  <joint name="fl_foot_1_joint" type="fixed">
+    <origin xyz="0.086202 -0.0113 -0.068389" rpy="0 0 0"/>
+    <parent link="fl_tibia_1"/>
+    <child link="fl_foot_1"/>
+  </joint>
+
+  <joint name="rr_shoulder_1_joint" type="revolute">
+    <origin xyz="-0.264716 -0.057478 0.160869" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="rr_shoulder_1"/>
+    <axis xyz="1.0 -0.0 -0.0"/>
+    <limit effort="300" velocity="20" lower="-1.57" upper="1.57"/>
+    <dynamics damping="0.1" friction="0.1"/>
+    <command_interface name="effort"/>
+    <state_interface name="effort"/>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>    
+  </joint>
+
+  <joint name="rr_femur_1_joint" type="revolute">
+    <origin xyz="-0.031383 -0.0273 -0.0102" rpy="0 0 0"/>
+    <parent link="rr_shoulder_1"/>
+    <child link="rr_femur_1"/>
+    <axis xyz="0.0 1.0 0.0"/>
+    <limit effort="300" velocity="20" lower="-3.142" upper="3.142"/>
+    <dynamics damping="0.1" friction="0.1"/>
+    <command_interface name="effort"/>
+    <state_interface name="effort"/>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>    
+  </joint>
+
+  <joint name="rr_tibia_1_joint" type="revolute">
+    <origin xyz="-0.108289 -0.049 -0.069179" rpy="0 0 0"/>
+    <parent link="rr_femur_1"/>
+    <child link="rr_tibia_1"/>
+    <axis xyz="-0.0 -1.0 -0.0"/>
+    <limit effort="300" velocity="20" lower="-3.142" upper="0.800"/>
+    <dynamics damping="0.1" friction="0.1"/>
+    <command_interface name="effort"/>
+    <state_interface name="effort"/>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>    
+  </joint>
+
+  <joint name="rr_foot_1_joint" type="fixed">
+    <origin xyz="0.086202 0.0113 -0.068389" rpy="0 0 0"/>
+    <parent link="rr_tibia_1"/>
+    <child link="rr_foot_1"/>
+  </joint>
+
+  <joint name="rl_shoulder_1_joint" type="revolute">
+    <origin xyz="-0.264716 0.062754 0.160869" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="rl_shoulder_1"/>
+    <axis xyz="1.0 -0.0 -0.0"/>
+    <limit effort="300" velocity="20" lower="-1.57" upper="1.57"/>
+    <dynamics damping="0.1" friction="0.1"/>
+    <command_interface name="effort"/>
+    <state_interface name="effort"/>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>    
+  </joint>
+
+  <joint name="rl_femur_1_joint" type="revolute">
+    <origin xyz="-0.031383 0.0273 -0.0102" rpy="0 0 0"/>
+    <parent link="rl_shoulder_1"/>
+    <child link="rl_femur_1"/>
+    <axis xyz="0.0 1.0 -0.0"/>
+    <limit effort="300" velocity="20" lower="-3.142" upper="3.142"/>
+    <dynamics damping="0.1" friction="0.1"/>
+    <command_interface name="effort"/>
+    <state_interface name="effort"/>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>    
+  </joint>
+
+  <joint name="rl_tibia_1_joint" type="revolute">
+    <origin xyz="-0.108289 0.049 -0.069179" rpy="0 0 0"/>
+    <parent link="rl_femur_1"/>
+    <child link="rl_tibia_1"/>
+    <axis xyz="-0.0 -1.0 0.0"/>
+    <limit effort="300" velocity="20" lower="-3.142" upper="0.800"/>
+    <dynamics damping="0.1" friction="0.1"/>
+    <command_interface name="effort"/>
+    <state_interface name="effort"/>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>    
+  </joint>
+
+  <joint name="rl_foot_1_joint" type="fixed">
+    <origin xyz="0.086202 -0.0113 -0.068389" rpy="0 0 0"/>
+    <parent link="rl_tibia_1"/>
+    <child link="rl_foot_1"/>
+  </joint>
+
+</robot>

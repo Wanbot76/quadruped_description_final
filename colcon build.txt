@@ -1,0 +1,362 @@
+cd ~/ros2_ws
+rm -rf build install log
+pkill -9 gazebo
+pkill -9 gzserver
+pkill -9 gzclient
+pkill -f rviz2
+
+colcon build
+source install/setup.bash
+ros2 launch my_robot_sim gazebo.launch.py
+ros2 launch mobile_robot_ros_description display.launch.py
+
+colcon build
+source install/setup.bash
+ros2 launch mobile_robot_ros_description gazebo.launch.py
+
+colcon build
+source install/setup.bash
+ros2 launch quadruped_description_latest display.launch.py
+
+colcon build
+source install/setup.bash
+ros2 launch quadruped_description_latest gazebo.launch.py
+
+colcon build
+source install/setup.bash
+ros2 launch diff_robot_ros_description gazebo.launch.py
+
+ros2 run diff_robot_ros_description north_navigator
+
+colcon build --symlink-install
+source install/setup.bash
+ros2 launch my_robot_sim gazebo.launch.py
+
+sudo apt install ros-humble-plotjuggler
+sudo apt install ros-humble-plotjuggler-ros
+ros2 run plotjuggler plotjuggler
+
+colcon build --packages-select arduino_bridge
+source ~/ros2_ws/install/setup.bash
+ros2 run arduino_bridge tcp_bridge
+
+colcon build --packages-select arduino_bridge
+source install/setup.bash
+ros2 launch arduino_bridge real_robot.launch.py
+
+ros2 run rviz2 rviz2 -d ~/ros2_ws/src/arduino_bridge/rviz/robot_config.rviz
+
+Powershell: ipconfig
+Powershell: netsh interface portproxy show all
+WSL: hostname -I
+
+Powershell: $wslIp = (wsl hostname -I).Trim()
+Write-Host "Current WSL IP: $wslIp"
+
+Powershell: netsh interface portproxy add v4tov4 listenport=11411 listenaddress=192.168.68.113 connectport=11411 connectaddress=$wslIp
+
+Powershell: netsh interface portproxy show all
+
+# Remove the first rule (172.18.168.157:11411)
+netsh interface portproxy delete v4tov4 listenport=11411 listenaddress=172.18.168.157
+
+Powershell:
+
+# Remove old rules
+netsh interface portproxy reset
+
+# Use your Windows WiFi IP address
+netsh interface portproxy add v4tov4 listenport=11411 listenaddress=192.168.68.108 connectport=11411 connectaddress=172.18.168.157
+
+# Verify
+netsh interface portproxy show all
+
+rm -rf build/my_robot install/my_robot
+colcon build --packages-select my_robot
+source install/setup.bash
+ros2 launch my_robot week2_mapping_navigation.launch.py
+
+ros2 pkg create --build-type ament_python quadruped_simulation --dependencies rclpy gazebo_ros_pkgs geometry_msgs sensor_msgs nav_msgs tf2_ros robot_state_publisher xacro
+
+cd ~/ros2_ws
+colcon build --packages-select quadruped_description
+source install/setup.bash
+ros2 launch quadruped_description gazebo_final.launch.py
+
+cd ~/ros2_ws
+source install/setup.bash
+ros2 run quadruped_description quadruped_trot.py
+
+cd ~/ros2_ws
+colcon build --packages-select quadruped_description --cmake-force-configure
+source install/setup.bash
+ros2 launch quadruped_description gazebo.launch.py
+
+cd ~/ros2_ws
+colcon build --packages-select quadruped_description
+source install/setup.bash
+ros2 launch quadruped_description gazebo.launch.py
+
+cd ~/ros2_ws
+source install/setup.bash
+ros2 run quadruped_gait_controller advanced_gait
+
+cd ~/ros2_ws
+source install/setup.bash
+ros2 run quadruped_gait_controller gait_commander
+
+Initializing and Cloning Repositories:
+git init: Initializes a new Git repository in the current directory.
+git clone <repository-url>: Creates a local copy of a remote repository.
+Managing Changes:
+git add <file>: Stages changes in a specific file for the next commit.
+git add .: Stages all changes in the current directory for the next commit.
+git commit -m "Commit message": Records staged changes with a descriptive message.
+git status: Shows the current state of the working directory and staging area.
+git diff: Displays changes between the working directory and the last commit.
+git diff --staged: Displays changes between the staging area and the last commit.
+Branching and Merging:
+git branch: Lists all local branches.
+git branch <branch-name>: Creates a new branch.
+git checkout <branch-name>: Switches to a different branch.
+git checkout -b <branch-name>: Creates a new branch and switches to it. 
+git merge <branch-name>: Merges the specified branch into the current branch.
+Working with Remotes:
+git remote add origin <remote-url>: Adds a remote repository.
+git push origin <branch-name>: Pushes local commits to the remote repository.
+git pull origin <branch-name>: Fetches and merges changes from the remote repository.
+Viewing History:
+git log: Shows the commit history.
+git log --oneline: Shows a concise commit history.
+Undoing Changes:
+git reset <file>: Unstages a file while preserving its contents.
+git reset --hard <commit-hash>: Resets the current branch to a specific commit, discarding all subsequent changes.
+git revert <commit-hash>: Creates a new commit that undoes the changes of a previous commit.
+Other Useful Commands:
+git config --global user.name "Your Name": Sets your global Git username.
+git config --global user.email "your.email@example.com": Sets your global Git email.
+git stash: Temporarily saves changes in a dirty working directory.
+git stash pop: Applies the most recently stashed changes and removes them from the stash.
+
+fr_shoulder_joint: -1.570 to 1.570 (negative value will swing sideway up away the body and positive value will swing sideway in toward the body) 
+fr_femur_joint: -1.570 to 1.570 (negative value will swing forward and positive value will swing backward)
+fr_tibia_joint: -1.213 to 1.927 (negative value will swing forward and positive value will swing backward)
+
+fl_shoulder_joint: -1.570 to 1.570 (positive value will swing sideway up away the body and negative value will swing sideway in toward the body) 
+fl_femur_joint: -1.570 to 1.570 (negative value will swing forward and positive value will swing backward)
+fl_tibia_joint: -1.213 to 1.927 (negative value will swing forward and positive value will swing backward)
+
+rr_shoulder_joint: -1.570 to 1.570 (negative value will swing sideway up away the body and positive value will swing sideway in toward the body)
+rr_femur_joint: -1.570 to 1.570 (negative value will swing forward and positive value will swing backward)
+rr_tibia_joint: -1.213 to 1.927 (negative value will swing forward and positive value will swing backward)
+
+rl_shoulder_joint: -1.570 to 1.570 (positive value will swing sideway up away the body and negative value will swing sideway in toward the body)
+rl_femur_joint: -1.570 to 1.570 (negative value will swing forward and positive value will swing backward)
+rl_tibia_joint: -1.213 to 1.927 (negative value will swing forward and positive value will swing backward)
+
+For standing (knee-back) position, all joints will have a value of Zero.
+
+<!-- <?xml version="1.0" ?>
+<robot name="quadruped" xmlns:xacro="http://www.ros.org/wiki/xacro" >
+
+<transmission name="fl_shoulder_joint_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="fl_shoulder_joint">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="fl_shoulder_joint_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="fl_femur_joint_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="fl_femur_joint">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="fl_femur_joint_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="fl_tibia_joint_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="fl_tibia_joint">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="fl_tibia_joint_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="rl_shoulder_joint_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="rl_shoulder_joint">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="rl_shoulder_joint_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="rl_femur_joint_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="rl_femur_joint">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="rl_femur_joint_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="rl_tibia_joint_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="rl_tibia_joint">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="rl_tibia_joint_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="rr_shoulder_joint_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="rr_shoulder_joint">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="rr_shoulder_joint_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="rr_femur_joint_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="rr_femur_joint">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="rr_femur_joint_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="rr_tibia_joint_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="rr_tibia_joint">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="rr_tibia_joint_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="fr_shoulder_joint_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="fr_shoulder_joint">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="fr_shoulder_joint_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="fr_femur_joint_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="fr_femur_joint">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="fr_femur_joint_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="fr_tibia_joint_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="fr_tibia_joint">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="fr_tibia_joint_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+</robot> -->
+
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
+
+cd ~/ros2_ws
+colcon build --packages-select quadruped_description_latest
+source install/setup.bash
+ros2 launch quadruped_description_latest gazebo_final.launch.py
+
+cd ~/ros2_ws
+source install/setup.bash
+ros2 topic echo /quadruped_position_controller/commands
+
+ros2 topic pub /quadruped_position_controller/commands std_msgs/msg/Float64MultiArray "data: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]" --once
+
+cd ~/ros2_ws
+source install/setup.bash
+ros2 run quadruped_description_final effort_walk
+
+cd ~/ros2_ws
+source install/setup.bash
+ros2 run quadruped_description_final position_tuner
+
+fr_shoulder: Revolute 41 (-1.5 to 1.5)
+fr_femur: Revolute 42 (-3.142 to 3.142)
+fr_tibia: Revolute 43 (-3.142 to 0.8)
+
+fl_shoulder: Revolute 29 (-1.5 to 1.5)
+fl_femur: Revolute 30 (-3.142 to 3.142)
+fl_tibia: Revolute 31 (-3.142 to 0.8)
+
+rr_shoulder: Revolute 37 (-1.5 to 1.5)
+rr_femur: Revolute 38 (-3.142 to 3.142)
+rr_tibia: Revolute 39 (-3.142 to 0.8)
+
+rl_shoulder: Revolute 33 (-1.5 to 1.5)
+rl_femur: Revolute 34 (-3.142 to 3.142)
+rl_tibia: Revolute 35 (-3.142 to 0.8)
+
+fr_shoulder_1_joint: positive angle pushes legs down, while negative angle lifts leg up.
+fr_femur_1_joint: positive angle rotates legs forward, while negative angle rotates leg backward.
+fr_tibia_1_joint: positive angle rotates legs forward, while negative angle rotates leg backward.
+
+fl_shoulder_1_joint: positive angle lifts leg up, while negative angle pushes legs down.
+fl_femur_1_joint: positive angle rotates legs forward, while negative angle rotates leg backward.
+fl_tibia_1_joint: positive angle rotates legs forward, while negative angle rotates leg backward.
+
+rr_shoulder_1_joint: positive angle pushes legs down, while negative angle lifts leg up.
+rr_femur_1_joint: positive angle rotates legs backward, while negative angle rotates leg forward.
+rr_tibia_1_joint: positive angle rotates legs forward, while negative angle rotates leg backward.
+
+rl_shoulder_1_joint: positive angle lifts leg up, while negative angle pushes legs down.
+rl_femur_1_joint: positive angle rotates legs backward, while negative angle rotates leg forward.
+rl_tibia_1_joint: positive angle rotates legs forward, while negative angle rotates leg backward.
+
+rm -rf build install log
+cd ~/ros2_ws
+colcon build --packages-select quadruped_description_final
+source install/setup.bash
+ros2 launch quadruped_description_final gazebo.launch.py
+
+cd ~/ros2_ws
+source install/setup.bash
+ros2 run quadruped_description_final pd_stand
+
+cd ~/ros2_ws
+source install/setup.bash
+ros2 topic echo /joint_states
+
